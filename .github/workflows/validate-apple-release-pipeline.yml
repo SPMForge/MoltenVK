@@ -56,11 +56,23 @@ jobs:
       - name: Capture immutable source identity
         id: release_inputs
         run: python3 scripts/release_inputs.py capture --upstream-tag "${{ steps.upstream.outputs.ref }}" --github-output "$GITHUB_OUTPUT"
+      - name: Classify validation scope
+        id: scope
+        run: |
+          python3 scripts/ci_artifacts.py classify-scope \
+            --event "${{ github.event_name }}" \
+            --base-sha "${{ github.event.pull_request.base.sha || github.event.before }}" \
+            --head-sha "${{ github.sha }}"
     needs: verify
     outputs:
       upstream_ref: ${{ steps.upstream.outputs.ref }}
       upstream_commit: ${{ steps.release_inputs.outputs.upstream_commit }}
+      validation_scope: ${{ steps.scope.outputs.validation_scope }}
+      changed_files_count: ${{ steps.scope.outputs.changed_files_count }}
+      fallback_count: ${{ steps.scope.outputs.fallback_count }}
+      scope_reason: ${{ steps.scope.outputs.scope_reason }}
   build:
+    if: needs.resolve.outputs.validation_scope != 'linux-only'
     outputs:
       toolchain: ${{ steps.artifact_inventory.outputs.toolchain }}
     name: Build (MoltenVK)
@@ -238,6 +250,7 @@ jobs:
     permissions:
       contents: read
   consumers:
+    if: needs.resolve.outputs.validation_scope != 'linux-only'
     name: Validate Consumers
     runs-on: macos-latest
     permissions:
