@@ -155,7 +155,7 @@ jobs:
       - verify
       - resolve
     if: needs.resolve.outputs.publication_mode != 'skip' && needs.resolve.outputs.publication_mode != 'metadata'
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       SPMFORGE_EXPECTED_UPSTREAM_COMMIT: ${{ needs.resolve.outputs.upstream_commit }}
       MVK_ENABLE_CCACHE: "1"
@@ -355,7 +355,7 @@ jobs:
       contents: read
   consumers:
     name: Validate Consumers
-    runs-on: macos-15
+    runs-on: macos-latest
     permissions:
       contents: read
     steps:

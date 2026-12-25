@@ -64,7 +64,7 @@ jobs:
     outputs:
       toolchain: ${{ steps.artifact_inventory.outputs.toolchain }}
     name: Build (MoltenVK)
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       MVK_ENABLE_CCACHE: "1"
       CCACHE_DIR: ${{ github.workspace }}/.ccache
@@ -239,7 +239,7 @@ jobs:
       contents: read
   consumers:
     name: Validate Consumers
-    runs-on: macos-15
+    runs-on: macos-latest
     permissions:
       contents: read
     steps:
