@@ -24,7 +24,7 @@ concurrency:
 jobs:
   verify:
     name: Verify
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
@@ -45,7 +45,7 @@ jobs:
   resolve:
     name: Resolve
     needs: verify
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     defaults:
       run:
         shell: bash
@@ -155,7 +155,7 @@ jobs:
       - verify
       - resolve
     if: needs.resolve.outputs.publication_mode != 'skip' && needs.resolve.outputs.publication_mode != 'metadata'
-    runs-on: macos-15
+    runs-on: macos-latest
     env:
       SPMFORGE_EXPECTED_UPSTREAM_COMMIT: ${{ needs.resolve.outputs.upstream_commit }}
       MVK_ENABLE_CCACHE: "1"
@@ -355,7 +355,7 @@ jobs:
       contents: read
   consumers:
     name: Validate Consumers
-    runs-on: macos-15
+    runs-on: macos-latest
     permissions:
       contents: read
     steps:
@@ -384,7 +384,7 @@ jobs:
       - build
       - consumers
     if: (always() && needs.resolve.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped') && (needs.resolve.outputs.publication_mode != 'skip' || (inputs.publish_to_default_branch && inputs.release_channel == 'stable' && needs.resolve.outputs.remote_tag_exists == 'true')) && needs.resolve.outputs.publication_mode != 'metadata') && (needs.consumers.result == 'success' || (needs.resolve.outputs.publication_mode == 'skip' && needs.consumers.result == 'skipped'))
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     env:
       DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'main' }}
     defaults:
