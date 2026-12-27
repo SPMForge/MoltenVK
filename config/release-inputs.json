@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "db66022459ffb663aa2b50f6b018bc2e124f5edf",
+  "upstream_repository": "https://github.com/KhronosGroup/MoltenVK.git",
+  "upstream_tag": "v1.4.2",
+  "wrapper_inputs_sha256": "c5d4cc120662f0c4f29dec8b75ef76df7e1c60083a8e6b3bb0aa3fb0f67fec92"
+}
